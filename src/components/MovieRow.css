@@ -1,0 +1,163 @@
+.movie-row {
+  margin-bottom: 40px;
+  padding: 0 60px;
+  position: relative;
+}
+
+.row-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #e5e5e5;
+}
+
+.row-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.row-posters {
+  display: flex;
+  gap: 8px;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.row-posters::-webkit-scrollbar {
+  display: none;
+}
+
+.poster-container {
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.poster-container:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+.poster-container:active {
+  transform: scale(1.05);
+}
+
+.row-poster {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.poster-container:hover .row-poster {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+}
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.row-container:hover .scroll-button {
+  opacity: 1;
+}
+
+.scroll-button:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-left {
+  left: -25px;
+}
+
+.scroll-right {
+  right: -25px;
+}
+
+@media (max-width: 1024px) {
+  .movie-row {
+    padding: 0 30px;
+  }
+
+  .row-poster {
+    width: 160px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-row {
+    padding: 0 20px;
+    margin-bottom: 30px;
+  }
+
+  .row-title {
+    font-size: 18px;
+  }
+
+  .row-poster {
+    width: 140px;
+    height: 210px;
+  }
+
+  .scroll-button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .scroll-left {
+    left: -20px;
+  }
+
+  .scroll-right {
+    right: -20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-row {
+    padding: 0 15px;
+    margin-bottom: 25px;
+  }
+
+  .row-title {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .row-poster {
+    width: 120px;
+    height: 180px;
+  }
+
+  .scroll-button {
+    display: none;
+  }
+}
+
